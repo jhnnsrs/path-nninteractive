@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.2.0 (2026-11-30)
+
+### Bug Fixes
+
+- Runs on mikro 15.2
+  ([`7654d13`](https://github.com/jhnnsrs/path-nninteractive/commit/7654d13e1fffb830fb164a8a8f6cc70705c89c75))
+
+### Features
+
+- The lens picker uses lenses_related_to
+  ([`68f45bf`](https://github.com/jhnnsrs/path-nninteractive/commit/68f45bf2798eb8963812eb54d707173816084da1))
+
+
 ## v1.1.14 (2026-11-25)
 
 ### Bug Fixes
