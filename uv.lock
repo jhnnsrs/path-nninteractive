@@ -1433,7 +1433,7 @@ wheels = [
 
 [[package]]
 name = "mikro"
-version = "15.0.0"
+version = "15.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "arkitekt-spec" },
@@ -1447,9 +1447,9 @@ dependencies = [
     { name = "websockets" },
     { name = "zarr" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a2/e6/d432da001be9624c1d0d5c70bc68cee2b190cd93f623bba8594ae129986e/mikro-15.0.0.tar.gz", hash = "sha256:885d0a2ff1e513678cba1dc8c9df433f33c7c841be5a92fe8aa22bfd164f5a3a", size = 541231, upload-time = "2026-11-25T13:16:28.966Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/10/3d/a13981bf11c001f7e34b069dd19d3296557d7ad27ffb4fbc84fbcbf7f7ab/mikro-15.2.0.tar.gz", hash = "sha256:0601aa40a8b9ace923176c0b932102efa97e49313c09aaa161b687743a407dd5", size = 550650, upload-time = "2026-11-30T15:50:29.82Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/94/92/59acbba6ac5bc12edf63ee3c48691e26ceab9a81f61f35045c19f6573c33/mikro-15.0.0-py3-none-any.whl", hash = "sha256:29b91b406f35182a9d99167df839f55a52764521e1c707662e17e7c4a41e37e6", size = 561066, upload-time = "2026-11-25T13:16:27.842Z" },
+    { url = "https://files.pythonhosted.org/packages/92/04/ea49a400a7520b431db5d498121d9d6912873cf2bad5a95341dd919947f1/mikro-15.2.0-py3-none-any.whl", hash = "sha256:0fbda9b9eff704c236352f50426fde263cca81f3d421d0e0b4b50d01014f8297", size = 570645, upload-time = "2026-11-30T15:50:28.532Z" },
 ]
 
 [package.optional-dependencies]
@@ -1978,7 +1978,7 @@ requires-dist = [
     { name = "arkitekt", extras = ["all"], specifier = ">=19.0.0" },
     { name = "dask", extras = ["array"], specifier = ">=2026.8.0" },
     { name = "fabriks", specifier = ">=1.3.1" },
-    { name = "mikro", extras = ["xarray"], specifier = ">=15.0.0" },
+    { name = "mikro", extras = ["xarray"], specifier = ">=15.2.0" },
     { name = "nninteractive", specifier = ">=2.6.0" },
     { name = "pint", specifier = ">=0.24" },
     { name = "scikit-image", specifier = ">=0.25" },
