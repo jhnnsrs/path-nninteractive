@@ -53,7 +53,7 @@ from mikro.api.schema import (
     ValueRelation,
 )
 from mikro.arkitekt.specs import LabelMask, PathAnnotation, SingleChannelVolume
-from mikro.arkitekt.widgets import overlapping
+from mikro.arkitekt.widgets import lenses_related_to
 
 from path_nninteractive import geometry
 from path_nninteractive.cache import VoxelCache
@@ -266,7 +266,7 @@ def upload_mesh(
 @app.action(name="nnInteractive Along Path", collections=COLLECTIONS, concurrency="serial")
 def nninteractive_along_path(
     path: Annotated[PathAnnotation, Description("The PATH to segment along: a rough tracing is enough")],
-    lens: Annotated[SingleChannelVolume, overlapping("path"), Description("The channel the structure is stained in")],
+    lens: Annotated[SingleChannelVolume, lenses_related_to("path"), Description("The channel the structure is stained in")],
     radius_um: Annotated[float, Description("How far from the path the structure may reach")] = 1.5,
     prompt: Annotated[Prompt, Description("A scribble along the path (faster), or points along it")] = Prompt.SCRIBBLE,
     prompt_every_um: Annotated[float, Description("Distance between points, when prompting with points")] = 2.0,
