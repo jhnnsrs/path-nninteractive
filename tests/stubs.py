@@ -51,10 +51,10 @@ DRAWING = system("zyx", "drawing")
 
 def graph(spacing: np.ndarray) -> list[Any]:
     calibration = TransformationScaleTransformation(
-        id="calibration", kind="SCALE", version=1, input=IMAGE, output=PHYSICAL, scale=(1.0, *spacing)
+        id="calibration", kind="SCALE", version=1, validity="INFERRED", input=IMAGE, output=PHYSICAL, scale=(1.0, *spacing)
     )
     scene = TransformationByDimensionTransformation(
-        id="scene", kind="BY_DIMENSION", version=1, input=DRAWING, output=PHYSICAL,
+        id="scene", kind="BY_DIMENSION", version=1, validity="VALIDATED", input=DRAWING, output=PHYSICAL,
         inputAxes=tuple("zyx"), outputAxes=tuple("zyx"),
         parts=(
             TransformationPart(
@@ -121,11 +121,11 @@ class StubMikro:
     def get_coordinate_graph(self, coordinate_system: Any, max_depth: Any = None) -> Any:
         return ns(transformations=self.edges)
 
-    def create_array_dataset(self, **kwargs: Any) -> Any:
+    def create_derived_array_dataset(self, **kwargs: Any) -> Any:
         self.datasets.append(kwargs)
         return ns(lens=lambda: ns(id=f"label-{len(self.datasets)}", kwargs=kwargs))
 
-    def create_mesh_collection(self, **kwargs: Any) -> Any:
+    def create_derived_mesh_collection(self, **kwargs: Any) -> Any:
         self.meshes.append(kwargs)
         return ns(lens=lambda: ns(id="mesh-lens"))
 

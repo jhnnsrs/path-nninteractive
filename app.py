@@ -58,7 +58,8 @@ from mikro.arkitekt.widgets import lenses_related_to
 from path_nninteractive import geometry
 from path_nninteractive.cache import VoxelCache
 from path_nninteractive.nni import MODEL_ID, NnInteractive, load_session
-from path_nninteractive.placement import _ON_A_FACE, dataset_name_of, lens_volume, path_frame, voxel_size_um
+from path_nninteractive.placement import _ON_A_FACE, lens_volume, path_frame, voxel_size_um
+from mikro.scalars import DerivationKey
 
 # The version of the app. A release is the commit tagged with it (v1.2.3).
 __version__ = "1.2.0"
@@ -188,7 +189,6 @@ def segment_path(
     )
 
     name = path.name or f"path {path.id}"
-    source = dataset_name_of(mikro, lens)
     task.progress(70, "Uploading the label crop")
     # The crop keeps every axis of the lens, the non-space ones as single positions, so
     # its edge back to the lens is a plain translation with one entry per lens axis.
@@ -199,10 +199,10 @@ def segment_path(
         .expand_dims([axis for axis in lens_axes if axis not in space_axes])
         .transpose(*lens_axes)
     )
-    label_ds = mikro.create_array_dataset(
+    label_ds = mikro.create_derived_array_dataset(
         data=label_array,
         scales=[],  # a mean of label ids is another id, and a subsample pyramid drifts
-        name=f"{source} · nnInteractive along {name} (r {params.radius_um:g} {unit})",
+        key=DerivationKey("mask"),
         axes=lens.carried_axes(list(lens_axes)),
         derived_from=[
             lens.derive_translation(origin, value_relation=ValueRelation.CATEGORIZED),
@@ -213,7 +213,7 @@ def segment_path(
 
     if with_mesh:
         task.progress(85, "Meshing")
-        outputs.mesh = upload_mesh(mikro, lens, space_axes, result, low, name, source)
+        outputs.mesh = upload_mesh(mikro, lens, space_axes, result, low)
 
     total = time.perf_counter() - started
     stages = ", ".join(f"{k} {v * 1000:.0f}" for k, v in result.timings.items())
@@ -231,8 +231,6 @@ def upload_mesh(
     space_axes: tuple[str, ...],
     result: geometry.Segmentation,
     low: np.ndarray,
-    name: str,
-    source: str,
 ) -> MeshLens:
     """The surface, in the lens' voxels with xyz components, as a one-object mesh collection."""
     from fabriks import build_collection
@@ -246,8 +244,8 @@ def upload_mesh(
     # `axes` names the vertex slots. Left out, the viewer guesses them as the
     # collection's last three axes reversed, which transposes this (x, y, z) one.
     built = build_collection({1: (verts_xyz, faces)}, levels=2, axes=tuple(xyz_axes))
-    collection = mikro.create_mesh_collection(
-        name=f"{source} · nnInteractive surface along {name}",
+    collection = mikro.create_derived_mesh_collection(
+        key=DerivationKey("surface"),
         store=built,
         axes=xyz_axes,
         # A projection: BY_DIMENSION naming x, y and z, by axis name -- the lens may
