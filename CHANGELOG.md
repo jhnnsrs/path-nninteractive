@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.2.1 (2026-12-18)
+
+### Bug Fixes
+
+- Derived outputs carry a key, on arkitekt 19.9, rekuest 19.7 and mikro 16.2
+  ([`135fb96`](https://github.com/jhnnsrs/path-nninteractive/commit/135fb96af974c5f87fd55e07b0d278de5e015550))
+
+
 ## v1.2.0 (2026-11-30)
 
 ### Bug Fixes

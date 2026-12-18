@@ -62,7 +62,7 @@ from path_nninteractive.placement import _ON_A_FACE, lens_volume, path_frame, vo
 from mikro.scalars import DerivationKey
 
 # The version of the app. A release is the commit tagged with it (v1.2.3).
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 
 
 # The app is a declaration: who it is, what it offers, and the services it uses.
